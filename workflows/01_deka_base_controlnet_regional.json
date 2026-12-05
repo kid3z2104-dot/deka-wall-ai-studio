@@ -1,0 +1,429 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "flux1-dev-fp8.safetensors"
+    },
+    "_meta": {
+      "title": "Load Base Checkpoint (Flux.1 Dev FP8 / SDXL Architecture)"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Architectural luxury studio backdrop wall, DEKA Quiet Monolith, warm honed Roman travertine center sanctuary, micro-fluted smoked walnut timber wings, dark split basalt side piers, hairline aged champagne bronze trim, 2700K indirect cove lighting, velvet matte non-reflective surface reflectance below 3%, orthographic front elevation, ultra-sharp architectural photography",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Global Positive Prompt (Velvet Matte + 2700K)"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "glossy reflections, specular hotspots, lens flare, curved perspective, distorted vertical lines, busy wallpaper pattern, clutter, text, watermark, banding, plastic sheen",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Global Negative Prompt (Anti-Glare / Anti-Distortion)"
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 4096,
+      "height": 2432,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "DEKA Module A Latent (4096x2432)"
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "controlnet_depth_deka_moduleA.png"
+    },
+    "_meta": {
+      "title": "Load CAD Depth Map (4200x2500mm Ratio)"
+    }
+  },
+  "6": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "controlnet_lineart_deka_moduleA.png"
+    },
+    "_meta": {
+      "title": "Load CAD Lineart Blueprint"
+    }
+  },
+  "7": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-depth-architectural-v1.safetensors"
+    },
+    "_meta": {
+      "title": "ControlNet Depth Loader"
+    }
+  },
+  "8": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-lineart-architectural-v1.safetensors"
+    },
+    "_meta": {
+      "title": "ControlNet Lineart Loader"
+    }
+  },
+  "20": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Honed Roman Travertine Warm Taupe, calm flat honed Roman travertine monolith, velvet matte reflectance below 3%, subtle mineral pores, low visual frequency behind presenter, 2700K indirect edge wash",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Regional Prompt: MC Safe Zone (Honed Travertine)"
+    }
+  },
+  "21": {
+    "class_type": "ConditioningSetArea",
+    "inputs": {
+      "conditioning": [
+        "20",
+        0
+      ],
+      "width": 1256,
+      "height": 2128,
+      "x": 1416,
+      "y": 232,
+      "strength": 0.92
+    },
+    "_meta": {
+      "title": "Lock Region Coordinates: mc_sanctuary"
+    }
+  },
+  "22": {
+    "class_type": "ConditioningCombine",
+    "inputs": {
+      "conditioning_1": [
+        "2",
+        0
+      ],
+      "conditioning_2": [
+        "21",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Merge Region mc_sanctuary"
+    }
+  },
+  "23": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Smoked Walnut Micro-Flutes (19mm slats), architectural vertical micro-fluted smoked walnut wood slats, ultra-matte open-pore timber grain, deep recessed shadow lines, zero varnish glare",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Regional Prompt: Micro-Fluted Smoked Walnut Wings"
+    }
+  },
+  "24": {
+    "class_type": "ConditioningSetArea",
+    "inputs": {
+      "conditioning": [
+        "23",
+        0
+      ],
+      "width": 584,
+      "height": 2296,
+      "x": 200,
+      "y": 72,
+      "strength": 0.88
+    },
+    "_meta": {
+      "title": "Lock Region Coordinates: walnut_wings"
+    }
+  },
+  "25": {
+    "class_type": "ConditioningCombine",
+    "inputs": {
+      "conditioning_1": [
+        "22",
+        0
+      ],
+      "conditioning_2": [
+        "24",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Merge Region walnut_wings"
+    }
+  },
+  "26": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Sculpted Origami Stone Facets, faceted architectural origami travertine stone panels, subtle warm raking grazing shadow, precision mitered edges, matte mineral texture",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Regional Prompt: Origami Travertine Relief"
+    }
+  },
+  "27": {
+    "class_type": "ConditioningSetArea",
+    "inputs": {
+      "conditioning": [
+        "26",
+        0
+      ],
+      "width": 488,
+      "height": 2288,
+      "x": 928,
+      "y": 72,
+      "strength": 0.85
+    },
+    "_meta": {
+      "title": "Lock Region Coordinates: origami_frames"
+    }
+  },
+  "28": {
+    "class_type": "ConditioningCombine",
+    "inputs": {
+      "conditioning_1": [
+        "25",
+        0
+      ],
+      "conditioning_2": [
+        "27",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Merge Region origami_frames"
+    }
+  },
+  "29": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Backlit Honey Onyx + 2700K LED Cove, recessed backlit honey onyx light slit, warm 2700K soft architectural glow, no harsh lens bloom, champagne bronze hairline border",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Regional Prompt: Canyon Onyx 2700K Light Slits"
+    }
+  },
+  "30": {
+    "class_type": "ConditioningSetArea",
+    "inputs": {
+      "conditioning": [
+        "29",
+        0
+      ],
+      "width": 64,
+      "height": 2288,
+      "x": 184,
+      "y": 72,
+      "strength": 0.9
+    },
+    "_meta": {
+      "title": "Lock Region Coordinates: onyx_slits"
+    }
+  },
+  "31": {
+    "class_type": "ConditioningCombine",
+    "inputs": {
+      "conditioning_1": [
+        "28",
+        0
+      ],
+      "conditioning_2": [
+        "30",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Merge Region onyx_slits"
+    }
+  },
+  "32": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Dark Split Slate / Graphite Basalt, matte dark charcoal split basalt stone pier, fine cleft mineral grain, ultra-low specular reflection, seamless vertical cut buffer",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Regional Prompt: Split Basalt Seam Buffers"
+    }
+  },
+  "33": {
+    "class_type": "ConditioningSetArea",
+    "inputs": {
+      "conditioning": [
+        "32",
+        0
+      ],
+      "width": 144,
+      "height": 2296,
+      "x": 784,
+      "y": 72,
+      "strength": 0.82
+    },
+    "_meta": {
+      "title": "Lock Region Coordinates: basalt_piers"
+    }
+  },
+  "34": {
+    "class_type": "ConditioningCombine",
+    "inputs": {
+      "conditioning_1": [
+        "31",
+        0
+      ],
+      "conditioning_2": [
+        "33",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Merge Region basalt_piers"
+    }
+  },
+  "9": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "34",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "control_net": [
+        "7",
+        0
+      ],
+      "image": [
+        "5",
+        0
+      ],
+      "strength": 0.85,
+      "start_percent": 0.0,
+      "end_percent": 0.92
+    },
+    "_meta": {
+      "title": "Apply ControlNet Depth (Architectural Relief Lock)"
+    }
+  },
+  "10": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "9",
+        0
+      ],
+      "negative": [
+        "9",
+        1
+      ],
+      "control_net": [
+        "8",
+        0
+      ],
+      "image": [
+        "6",
+        0
+      ],
+      "strength": 0.92,
+      "start_percent": 0.0,
+      "end_percent": 0.95
+    },
+    "_meta": {
+      "title": "Apply ControlNet Lineart (CAD Seam & Fluting Lock)"
+    }
+  },
+  "11": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "10",
+        1
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "seed": 42002500,
+      "steps": 28,
+      "cfg": 3.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "KSampler Base 4K Generation"
+    }
+  },
+  "12": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "11",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "tile_size": 512,
+      "overlap": 64
+    },
+    "_meta": {
+      "title": "Tiled VAE Decode (Low-VRAM Safe)"
+    }
+  },
+  "13": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "12",
+        0
+      ],
+      "filename_prefix": "DEKA_ModuleA_Base4K"
+    },
+    "_meta": {
+      "title": "Save Base 4K Master PNG"
+    }
+  }
+}

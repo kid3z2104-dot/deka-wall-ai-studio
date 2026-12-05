@@ -1,0 +1,155 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "flux1-dev-fp8.safetensors"
+    },
+    "_meta": {
+      "title": "Load Realism Micro-Texture Checkpoint"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "DEKA_ModuleA_Base4K_00001_.png"
+    },
+    "_meta": {
+      "title": "Load Approved 4K Base Master"
+    }
+  },
+  "3": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x_NMKD-Siax_200k.pth"
+    },
+    "_meta": {
+      "title": "Load 4x Architectural Texture Upscaler (ESRGAN / SUPIR)"
+    }
+  },
+  "4": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "controlnet-tile-sdxl-1.0.safetensors"
+    },
+    "_meta": {
+      "title": "Load ControlNet Tile (Anti-Hallucination Seam Lock)"
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Architectural luxury studio backdrop wall, DEKA Quiet Monolith, warm honed Roman travertine center sanctuary, micro-fluted smoked walnut timber wings, dark split basalt side piers, hairline aged champagne bronze trim, 2700K indirect cove lighting, velvet matte non-reflective surface reflectance below 3%, orthographic front elevation, ultra-sharp architectural photography, extreme macro micro-texture of honed travertine stone pores, natural open-pore smoked walnut wood grain, fine brushed bronze metal micro-scratches, print-grade 150 DPI 1:1 fidelity, zero plastic smoothing",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Micro-Texture Detail Prompt"
+    }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "glossy reflections, specular hotspots, lens flare, curved perspective, distorted vertical lines, busy wallpaper pattern, clutter, text, watermark, banding, plastic sheen",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "_meta": {
+      "title": "Negative Prompt"
+    }
+  },
+  "7": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "5",
+        0
+      ],
+      "negative": [
+        "6",
+        0
+      ],
+      "control_net": [
+        "4",
+        0
+      ],
+      "image": [
+        "2",
+        0
+      ],
+      "strength": 0.75,
+      "start_percent": 0.0,
+      "end_percent": 0.9
+    },
+    "_meta": {
+      "title": "Apply ControlNet Tile"
+    }
+  },
+  "8": {
+    "class_type": "UltimateSDUpscale",
+    "inputs": {
+      "image": [
+        "2",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "7",
+        0
+      ],
+      "negative": [
+        "7",
+        1
+      ],
+      "vae": [
+        "1",
+        2
+      ],
+      "upscale_model": [
+        "3",
+        0
+      ],
+      "upscale_by": 4.0,
+      "seed": 42002500,
+      "steps": 20,
+      "cfg": 3.5,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "karras",
+      "denoise": 0.28,
+      "mode_type": "Linear",
+      "tile_width": 1024,
+      "tile_height": 1024,
+      "mask_blur": 16,
+      "tile_padding": 128,
+      "seam_fix_mode": "Half Tile",
+      "seam_fix_denoise": 0.22,
+      "seam_fix_width": 64,
+      "seam_fix_mask_blur": 16,
+      "seam_fix_padding": 32,
+      "force_uniform_tiles": true,
+      "tiled_decode": true
+    },
+    "_meta": {
+      "title": "Ultimate SD Upscale (16384x9728 px | 209 tiles @ 1024px / 128px overlap)"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "DEKA_ModuleA_Upscaled_16384x9728"
+    },
+    "_meta": {
+      "title": "Save 16K–24K Print Master for pyvips Print-Prep"
+    }
+  }
+}

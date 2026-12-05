@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Large generated print exports (stored on Google Drive)
+exports/deka_*/
+assets/deka_sig_v01/uploads/*
+!assets/deka_sig_v01/uploads/.gitkeep
+
+# OS / Editor
+.DS_Store
+*.log

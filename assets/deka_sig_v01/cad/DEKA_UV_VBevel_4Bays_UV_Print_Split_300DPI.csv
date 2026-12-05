@@ -1,0 +1,17 @@
+Bay,Panel,Global_Start_mm,Global_End_mm,Width_mm,Height_mm,DPI,Pixel_Width,Pixel_Height,Substrate
+Bay_1,Panel_A,0,900,900,2500,300,10630,29528,Walnut Flutes + Left V-Bevel
+Bay_1,Panel_B,900,2100,1200,2500,300,14173,29528,Left V-Bevel Stone + Warm LED
+Bay_1,Panel_C,2100,3300,1200,2500,300,14173,29528,Center Stone Monolith + Right LED
+Bay_1,Panel_D,3300,4200,900,2500,300,10630,29528,Right V-Bevel + Walnut Flutes
+Bay_2,Panel_A,4201,5101,900,2500,300,10630,29528,Walnut Flutes + Left V-Bevel
+Bay_2,Panel_B,5101,6301,1200,2500,300,14173,29528,Left V-Bevel Stone + Warm LED
+Bay_2,Panel_C,6301,7501,1200,2500,300,14173,29528,Center Stone Monolith + Right LED
+Bay_2,Panel_D,7501,8401,900,2500,300,10630,29528,Right V-Bevel + Walnut Flutes
+Bay_3,Panel_A,8402,9302,900,2500,300,10630,29528,Walnut Flutes + Left V-Bevel
+Bay_3,Panel_B,9302,10502,1200,2500,300,14173,29528,Left V-Bevel Stone + Warm LED
+Bay_3,Panel_C,10502,11702,1200,2500,300,14173,29528,Center Stone Monolith + Right LED
+Bay_3,Panel_D,11702,12602,900,2500,300,10630,29528,Right V-Bevel + Walnut Flutes
+Bay_4,Panel_A,12602,13502,900,2500,300,10630,29528,Walnut Flutes + Left V-Bevel
+Bay_4,Panel_B,13502,14702,1200,2500,300,14173,29528,Left V-Bevel Stone + Warm LED
+Bay_4,Panel_C,14702,15902,1200,2500,300,14173,29528,Center Stone Monolith + Right LED
+Bay_4,Panel_D,15902,16802,900,2500,300,10630,29528,Right V-Bevel + Walnut Flutes

@@ -1,0 +1,36 @@
+name: DEKA Wall AI Studio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22 & Build Frontend
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: cd frontend && npm ci && npx tsc --noEmit && npm run build
+
+      - name: Setup Python 3.12 & Verify Backend
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libvips & Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libvips-dev liblcms2-dev icc-profiles-free
+          pip install -r backend/requirements.txt
+
+      - name: Run Backend API & Seam Safety Tests
+        run: PYTHONPATH=. python3 backend/tests/test_studio_api.py

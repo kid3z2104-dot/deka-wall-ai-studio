@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: deka-wall-ai-studio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 8000
